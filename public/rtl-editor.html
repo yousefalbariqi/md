@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة تحرير MDX بالعربية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191b20;color:#eee;font-family:system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px}h1{font-size:22px}p{color:#bec3ce;line-height:1.8}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}button,select{font:inherit;padding:9px 16px;border:1px solid #555;border-radius:8px;background:#303440;color:white;cursor:pointer}textarea{width:100%;height:65vh;background:#22252c;color:#f0e1ce;border:1px solid #666;border-radius:10px;padding:24px;font:20px/1.9 ui-monospace,monospace;tab-size:2;resize:vertical;text-align:start}textarea:focus{outline:2px solid #86baff}output{font-size:14px;color:#b5d5ff}
+</style>
+<main>
+<h1>تجربة كتابة MDX من اليمين لليسار</h1>
+<p>جرّب المؤشر والتحديد والحذف هنا. افتح ملفًا من جهازك، ثم نزّل نسخة بعد التعديل واستبدل بها الملف الأصلي عند رغبتك. التعديلات لا تُحفظ تلقائيًا.</p>
+<nav>
+<button id="open">فتح ملف MDX</button>
+<button id="save">تنزيل النسخة المعدّلة</button>
+<label>اتجاه الكتابة <select id="direction"><option value="rtl">من اليمين لليسار</option><option value="ltr">من اليسار لليمين</option><option value="auto">تلقائي حسب النص</option></select></label>
+<output id="status" aria-live="polite">مثال للتجربة</output>
+</nav>
+<input type="file" id="file" accept=".mdx,.md,.txt" hidden>
+<textarea id="editor" dir="rtl" spellcheck="false" aria-label="محرر كود MDX">export const meta = {
+  title: 'استراتيجية التسويق للأسبوع الأول',
+  description: 'خطة واضحة للوصول إلى الأشخاص المناسبين، وقياس الأثر.',
+  date: '٢٠ ديسمبر ٢٠٢٦',
+  order: 1
+}
+
+## نظرة عامة
+
+اكتب النص العربي هنا وجرّب تحريك المؤشر والحذف.
+</textarea>
+</main>
+<script>
+const editor=document.getElementById('editor');
+const status=document.getElementById('status');
+const file=document.getElementById('file');
+let filename='document.mdx',dirty=false;
+document.getElementById('direction').onchange=e=>editor.dir=e.target.value;
+document.getElementById('open').onclick=()=>{if(!dirty||confirm('فتح ملف آخر سيستبدل التعديلات الحالية. هل تريد المتابعة؟'))file.click()};
+file.onchange=async()=>{const selected=file.files[0];if(!selected)return;try{const contents=await selected.text();editor.value=contents;filename=selected.name;dirty=false;status.textContent=filename;}catch{status.textContent='تعذّر قراءة الملف.'}file.value=''};
+editor.oninput=()=>{dirty=true;status.textContent=filename+' — تعديلات لم تُحفظ'};
+document.getElementById('save').onclick=()=>{const url=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='تم طلب تنزيل النسخة — تأكد من وجودها قبل إغلاق الصفحة'};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</html>
