@@ -1,3 +1,4 @@
+import { ReadingSettings } from './ReadingSettings'
 import { Sun, Moon, PanelRightClose, PanelRightOpen, ChevronLeft, BookOpen } from 'lucide-react'
 
 export function Topbar({ open, setOpen, current, theme, setTheme }) {
@@ -27,6 +28,7 @@ export function Topbar({ open, setOpen, current, theme, setTheme }) {
           <i /> متصل بمساحتك
         </span>
         <span className="top-separator" />
+        <ReadingSettings theme={theme} setTheme={setTheme} />
         <button
           className="theme-toggle"
           onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}

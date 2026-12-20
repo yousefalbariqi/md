@@ -33,17 +33,10 @@ export function Sidebar({
           <strong>
             ورق<span>.</span>
           </strong>
-          <small>مساحة لأفكار تستحق التوثيق</small>
+       
         </div>
       </a>
-      <div className="workspace">
-        <span className="workspace-icon">و</span>
-        <div>
-          <strong>مساحتي الشخصية</strong>
-          <small>مكتبة الوثائق</small>
-        </div>
-        <span className="personal-badge">شخصي</span>
-      </div>
+    
       <label className="search">
         <Search size={17} />
         <input
@@ -76,26 +69,8 @@ export function Sidebar({
         ))}
         {!shown.length && <p className="empty-search">لا توجد وثائق مطابقة</p>}
       </nav>
-      <div className="sidebar-note">
-        <span className="note-icon">
-          <Layers size={19} />
-        </span>
-        <strong>المحتوى يتغيّر، التصميم يبقى.</strong>
-        <p>
-          أفكارك في ملفات Markdown.
-          <br />
-          ومساحة واحدة تجمعها بأناقة.
-        </p>
-        <span className="code-label">
-          صُنع بمنهجية Docs as Code <ArrowUpLeft size={14} />
-        </span>
-      </div>
-      <div className="sidebar-bottom">
-        <span>
-          <i /> مساحة محلية
-        </span>
-        <span>v1.0</span>
-      </div>
+   
+  
     </aside>
   )
 }
